@@ -1,0 +1,109 @@
+<div class="cyber-workspace">
+  <div class="cyber-background"></div>
+  <div class="cyber-constellations"></div>
+
+  <nav class="cyber-activity-bar">
+    <div class="activity-top">
+      <button class="icon-btn active" title="Mazos" (click)="message = ''">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          <path d="M2 12h20"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <aside class="cyber-sidebar">
+    <div class="sidebar-header">
+      <h2 class="neon-cyan">MAZOS GUARDADOS</h2>
+      <input type="text" [(ngModel)]="nombreNuevoMazo" placeholder="Nombre del nuevo mazo..." class="neon-input">
+    </div>
+
+    <div class="deck-list">
+      <div class="empty-state" *ngIf="mazosGuardados.length === 0">
+        <p>Aún no tienes mazos guardados</p>
+      </div>
+
+      <div class="deck-item" *ngFor="let mazo of mazosGuardados; let i = index" [class.active]="mazo.nombre === activeDeckName">
+        <span class="deck-icon cyan-glow">📁</span>
+        <span class="deck-name">{{ mazo.nombre }} ({{ mazo.cartas.length }})</span>
+        <div class="deck-actions" style="display: flex; gap: 5px;">
+          <button class="play-deck-btn" (click)="setMazoActivo(mazo)" title="Jugar con este mazo" style="background: transparent; border: none; cursor: pointer; color: var(--neon-cyan);">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </button>
+          <button class="delete-deck-btn" (click)="eliminarMazo(i)" title="Eliminar Mazo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-actions">
+      <button class="cyber-btn" type="button" routerLink="/menu">
+        <span class="btn-text">VOLVER AL MENÚ</span>
+      </button>
+      <button class="cyber-btn cyan-glow" type="button" (click)="guardarMazo()">
+        <span class="btn-text">GUARDAR MAZO</span>
+      </button>
+      <button class="cyber-btn blue-magenta" type="button" (click)="generarMazoAleatorio()">
+        <span class="btn-text">MAZO ALEATORIO</span>
+      </button>
+    </div>
+
+    <div class="status-panel" *ngIf="message">
+      <p class="status-message">{{ message }}</p>
+    </div>
+  </aside>
+
+  <main class="cyber-main-editor">
+
+    <section class="collection-section">
+      <div class="section-header">
+        <h2 class="neon-cyan">COLECCIÓN DE CARTAS</h2>
+        <div class="cyber-filters" style="display: flex; gap: 10px; margin-left: auto;">
+          <div class="search-bar" style="margin-right: 15px;">
+            <input type="text" placeholder="Buscar Pokémon..." (input)="buscarCarta($event)">
+          </div>
+          <button class="filter-btn" [class.active]="activeFilter === 'Común'" (click)="filtrarPorRareza('Común')">COMUNES</button>
+          <button class="filter-btn" [class.active]="activeFilter === 'Raro'" (click)="filtrarPorRareza('Raro')">RAROS</button>
+          <button class="filter-btn" [class.active]="activeFilter === 'Épico'" (click)="filtrarPorRareza('Épico')">ÉPICOS</button>
+          <button class="filter-btn" [class.active]="activeFilter === 'Legendario'" (click)="filtrarPorRareza('Legendario')">LEGENDARIOS</button>
+        </div>
+      </div>
+
+      <div class="cyber-grid card-grid ten-slots">
+        <div class="card-slot" [ngClass]="{'rarity-comun': card.rarity === 'Común', 'rarity-raro': card.rarity === 'Raro', 'rarity-epico': card.rarity === 'Épico', 'rarity-legendario': card.rarity === 'Legendario'}" *ngFor="let card of cards; trackBy: trackByCard">
+          <div class="card-wrapper">
+            <app-pokemon-card [card]="card"></app-pokemon-card>
+          </div>
+          <button class="action-btn add-btn" (click)="toggleCard(card)">
+            AÑADIR A MAZO
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="current-deck-section">
+      <div class="section-header">
+        <h2 class="neon-magenta">MAZO ACTUAL ({{ selectedCards.length }}/40)</h2>
+      </div>
+
+      <div class="cyber-grid mini-grid deck-slots">
+        <div class="card-slot magenta-glow-slot" *ngFor="let card of selectedCards; trackBy: trackByCard">
+          <div class="card-wrapper">
+            <app-pokemon-card [card]="card"></app-pokemon-card>
+          </div>
+          <button class="action-btn remove-btn" (click)="toggleCard(card)">
+            QUITAR CARTA
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

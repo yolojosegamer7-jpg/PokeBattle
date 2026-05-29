@@ -1,0 +1,120 @@
+<div class="cyber-workspace">
+  <div class="cyber-background"></div>
+  <div class="cyber-constellations"></div>
+
+  <nav class="cyber-activity-bar">
+    <div class="activity-top">
+
+      <!-- Volver -->
+      <button class="icon-btn" routerLink="/menu" title="Volver al Menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <!-- Recargar -->
+      <button class="icon-btn icon-btn--reload" (click)="cargarCartas()" title="Recargar catálogo" [class.spinning]="isLoading">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+        </svg>
+      </button>
+
+      <!-- Ordenar -->
+      <div class="sort-container">
+        <button class="icon-btn icon-btn--sort"
+                [class.active]="sortMenuOpen || currentSort !== null"
+                (click)="toggleSortMenu($event)"
+                title="Ordenar cartas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4"  y1="6"  x2="20" y2="6"></line>
+            <line x1="4"  y1="12" x2="14" y2="12"></line>
+            <line x1="4"  y1="18" x2="9"  y2="18"></line>
+          </svg>
+        </button>
+
+        <!-- Dropdown -->
+        @if (sortMenuOpen) {
+          <div class="sort-dropdown">
+            <div class="sort-dropdown-header">Ordenar por</div>
+            @for (option of sortOptions; track option.key) {
+              <button class="sort-option"
+                      [class.sort-option--active]="currentSort === option.key"
+                      (click)="applySort(option.key)">
+                {{ option.label }}
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+    </div>
+  </nav>
+
+  <main class="cyber-main-editor" style="width: 100%; padding-left: 20px;">
+    <section class="collection-section" style="width: 100%; height: 100%; overflow: hidden;">
+
+      <div class="section-header" style="justify-content: center; padding: 20px 0;">
+        <h1 class="neon-cyan" style="font-size: 2.5rem; text-shadow: 0 0 20px #00f0ff; letter-spacing: 3px;">
+          CATÁLOGO — 9NA GENERACIÓN
+        </h1>
+      </div>
+
+      <!-- Barra de estado + sort activo -->
+      <div class="catalog-count">
+        @if (isLoading) {
+          <span style="color: #00f0ff;">Cargando... {{ loadedCount }}/{{ totalCount }}</span>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="(loadedCount / totalCount) * 100"></div>
+          </div>
+        } @else if (hasError) {
+          <span style="color: #ff4444;">⚠ Error de carga</span>
+        } @else {
+          <span>{{ cards.length }} Pokémon</span>
+        }
+
+        @if (currentSort) {
+          <span class="sort-active-label">{{ getSortLabel() }}</span>
+        }
+
+        @if (!isLoading && (hasError || cards.length === 0)) {
+          <button class="retry-btn retry-btn--small" (click)="cargarCartas()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            Reintentar
+          </button>
+        }
+      </div>
+
+      <!-- Grid siempre visible -->
+      <div class="cyber-grid card-grid" style="padding-bottom: 50px; overflow-y: auto; height: calc(100vh - 160px);">
+        @for (card of cards; track card.uuid) {
+          <div class="card-slot"
+               [ngClass]="{
+                 'rarity-comun':      card.rarity === 'Común',
+                 'rarity-raro':       card.rarity === 'Raro',
+                 'rarity-epico':      card.rarity === 'Épico',
+                 'rarity-legendario': card.rarity === 'Legendario'
+               }">
+            <div class="card-wrapper">
+              <app-pokemon-card [card]="card"></app-pokemon-card>
+            </div>
+          </div>
+        }
+
+        @if (isLoading) {
+          @for (n of skeletons; track n) {
+            <div class="card-slot card-skeleton">
+              <div class="skeleton-img"></div>
+              <div class="skeleton-line"></div>
+              <div class="skeleton-line skeleton-line--short"></div>
+            </div>
+          }
+        }
+      </div>
+
+    </section>
+  </main>
+</div>

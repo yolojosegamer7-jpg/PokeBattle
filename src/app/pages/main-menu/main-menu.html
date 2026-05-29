@@ -1,0 +1,117 @@
+<section class="menu-screen">
+  <div class="menu-logo-container"></div>
+
+  <div class="menu-actions-container">
+    <div class="hud-panel">
+      <div class="hud-header">
+        <h1 class="hud-title">POKÉBATTLE</h1>
+        <p class="hud-subtitle">Duel King Arena</p>
+      </div>
+
+      <div class="hud-body">
+        <button class="cyber-btn btn-jugar" (click)="showPlayModes = true" appAudioTrigger>
+          <span>JUGAR</span>
+        </button>
+
+        <div class="hud-buttons">
+          <button type="button" class="cyber-btn" routerLink="/deck" appAudioTrigger>
+            <span>MODIFICAR MAZO</span>
+          </button>
+
+          <button type="button" class="cyber-btn" routerLink="/catalogo" appAudioTrigger>
+            <span>VER TODAS LAS CARTAS</span>
+          </button>
+
+          <button type="button" class="cyber-btn" (click)="openSettings()" appAudioTrigger>
+            <span>AJUSTES</span>
+          </button>
+
+          <button type="button" class="cyber-btn" routerLink="/puntajes" appAudioTrigger>
+            <span>PUNTAJES</span>
+          </button>
+
+          <button type="button" class="cyber-btn" routerLink="/" appAudioTrigger>
+            <span>VOLVER AL INICIO</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="play-modes-overlay" *ngIf="showPlayModes">
+    <div class="login-modal-box">
+      <button class="cyber-btn" routerLink="/pve" [queryParams]="{ online: '1' }" appAudioTrigger>
+        <span>JUGAR EN LÍNEA</span>
+      </button>
+      <button class="cyber-btn" routerLink="/pve" appAudioTrigger>
+        <span>JUGAR SOLO (IA)</span>
+      </button>
+      <button class="cyber-btn" (click)="showPlayModes = false" appAudioTrigger>
+        <span>SALIR</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="play-modes-overlay" *ngIf="showSettings">
+    <div class="settings-modal-box">
+      <h2 class="settings-title">CONFIGURACIÓN DEL JUEGO</h2>
+
+      <div class="setting-item" style="grid-template-columns: 1fr 170px;">
+        <span>CALIDAD GRÁFICA</span>
+        <select [(ngModel)]="tempGraphics" (change)="onGraphicsChange()">
+          <option value="ultra">Ultra (Máx Efectos)</option>
+          <option value="high">Alta</option>
+          <option value="medium">Media</option>
+          <option value="low">Baja (Rendimiento)</option>
+        </select>
+      </div>
+
+      <div class="setting-item">
+        <span>VOLUMEN GENERAL</span>
+        <input type="range" [(ngModel)]="tempVolumen" min="0" max="100">
+        <span>{{tempVolumen}}%</span>
+      </div>
+
+      <div class="setting-item">
+        <span>MÚSICA</span>
+        <input type="range" [(ngModel)]="tempMusica" min="0" max="100">
+        <span>{{tempMusica}}%</span>
+      </div>
+
+      <div class="setting-item">
+        <span>EFECTOS DE SONIDO</span>
+        <input type="range" [(ngModel)]="tempEfectos" min="0" max="100">
+        <span>{{tempEfectos}}%</span>
+      </div>
+
+      <div class="modal-actions">
+        <button class="cyber-btn" (click)="confirmSettings()" appAudioTrigger><span>CONFIRMAR</span></button>
+        <button class="cyber-btn" (click)="cancelSettings()" appAudioTrigger><span>CANCELAR</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Navigation Bar -->
+  <nav class="footer-nav-bar">
+    <button type="button" class="footer-nav-btn" routerLink="/objetivo" title="Objetivo del Juego" appAudioTrigger>
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+        <circle cx="12" cy="12" r="10"></circle>
+        <circle cx="12" cy="12" r="6"></circle>
+        <circle cx="12" cy="12" r="2"></circle>
+      </svg>
+    </button>
+    <button type="button" class="footer-nav-btn" routerLink="/rules" title="Reglas" appAudioTrigger>
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="12" y1="13" x2="12" y2="17"></line>
+        <line x1="9" y1="15" x2="15" y2="15"></line>
+      </svg>
+    </button>
+    <button type="button" class="footer-nav-btn" routerLink="/credits" title="Créditos" appAudioTrigger>
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+        <polygon points="12 2 15.09 10.26 24 10.5 17.55 16.16 19.63 24.5 12 18.84 4.37 24.5 6.45 16.16 0 10.5 8.91 10.26"></polygon>
+      </svg>
+    </button>
+  </nav>
+</section>

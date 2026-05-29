@@ -1,0 +1,285 @@
+.menu-screen {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+  box-sizing: border-box;
+  padding: 40px 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  overflow: hidden;
+  background: url('/fondo-menu.jpg') no-repeat center center fixed !important;
+  background-size: cover !important;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.menu-logo-container {
+  position: relative;
+  z-index: 1;
+  width: 50%;
+  flex: 1;
+  height: 100%;
+}
+
+.menu-actions-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 460px;
+  /* Centrado añadido para que el menú luzca equilibrado sin el botón superior */
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  justify-content: center;
+}
+
+/* =========================================
+   CONTENEDORES HUD PRINCIPALES
+========================================= */
+.hud-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.hud-header, .hud-body {
+  background: rgba(2, 8, 15, 0.85);
+  border: 3px solid #00f0ff;
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  position: relative;
+  box-shadow:
+    0 0 15px rgba(0, 240, 255, 0.6),
+    0 0 30px rgba(0, 240, 255, 0.3),
+    inset 0 0 20px rgba(0, 240, 255, 0.2);
+}
+
+.hud-header {
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.hud-title {
+  margin: 0;
+  font-size: 3rem;
+  color: #ffffff;
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-shadow:
+    -2px -2px 10px #00f0ff,
+    2px 2px 10px #ff00ff,
+    0 0 30px rgba(255, 255, 255, 0.5);
+}
+
+.hud-subtitle {
+  margin-top: 5px;
+  color: #00f0ff;
+  text-transform: uppercase;
+  letter-spacing: 6px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.hud-body {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hud-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* =========================================
+   BOTONES OCTAGONALES (AJUSTADOS)
+========================================= */
+.cyber-btn {
+  position: relative;
+  background: #00f0ff;
+  padding: 2px;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  width: 100%;
+  outline: none;
+  clip-path: polygon(15px 0, calc(100% - 15px) 0, 100% 15px, 100% calc(100% - 15px), calc(100% - 15px) 100%, 15px 100%, 0 calc(100% - 15px), 0 15px);
+  filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.6));
+  transition: all 0.3s ease;
+}
+
+.cyber-btn span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  background: #040d17;
+  padding: 12px;
+  box-sizing: border-box;
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+  box-shadow: inset 0 0 15px rgba(0, 240, 255, 0.3);
+  text-shadow: 0 0 8px #00f0ff;
+  transition: all 0.3s ease;
+}
+
+/* BOTÓN JUGAR */
+.btn-jugar {
+  padding: 3px;
+  height: 100px;
+  margin-bottom: 5px;
+  filter: drop-shadow(0 0 15px rgba(0, 240, 255, 0.8));
+}
+
+.btn-jugar span {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: 8px;
+  box-shadow: inset 0 0 30px rgba(0, 240, 255, 0.4);
+}
+
+.cyber-btn:hover {
+  background: #ff00ff;
+  transform: scale(1.02);
+  filter: drop-shadow(0 0 15px rgba(255, 0, 255, 0.8));
+}
+
+.cyber-btn:hover span {
+  background: #1a0515;
+  box-shadow: inset 0 0 25px rgba(255, 0, 255, 0.6);
+  text-shadow: 0 0 12px #ff00ff, 0 0 20px #ffffff;
+  color: #ffffff;
+}
+
+/* =========================================
+   MODALES (ESTILO HUD Y CONFIGURACIÓN)
+========================================= */
+.play-modes-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.login-modal-box {
+  background: rgba(2, 8, 15, 0.95);
+  border: 3px solid #00f0ff;
+  border-radius: 12px;
+  box-shadow: 0 0 40px rgba(0, 240, 255, 0.4), inset 0 0 20px rgba(0, 240, 255, 0.2);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 420px;
+}
+
+/* NUEVO: ESTILO PARA CONFIGURACIÓN DE AUDIO */
+.settings-modal-box {
+  background: #02080f;
+  border: 3px solid #00f0ff;
+  border-radius: 12px;
+  box-shadow: 0 0 40px rgba(0, 240, 255, 0.4), inset 0 0 20px rgba(0, 240, 255, 0.2);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 450px;
+  color: #fff;
+}
+
+.settings-title { text-align: center; font-size: 1.5rem; margin-bottom: 10px; text-shadow: 0 0 10px #00f0ff; }
+.setting-item { display: grid; grid-template-columns: 1fr 120px 50px; align-items: center; gap: 10px; font-weight: bold; font-size: 0.8rem; }
+input[type=range] { appearance: none; background: #00f0ff; height: 4px; border-radius: 2px; width: 100%; }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; background: #ff00ff; border-radius: 50%; cursor: pointer; box-shadow: 0 0 10px #ff00ff; }
+.setting-item select { appearance: none; background: rgba(2, 8, 15, 0.9); border: 1px solid #00f0ff; color: #00f0ff; padding: 5px; border-radius: 4px; outline: none; cursor: pointer; text-align: center; font-family: inherit; font-weight: bold; }
+.setting-item select:focus { box-shadow: 0 0 10px #00f0ff; }
+.setting-item select option { background: #02080f; color: #00f0ff; }
+.modal-actions { display: flex; gap: 10px; margin-top: 10px; }
+
+@media (max-width: 900px) {
+  .menu-screen { padding: 20px; flex-direction: column; justify-content: center; }
+  .hud-panel { max-width: 100%; }
+  .menu-logo-container { display: none; }
+}
+
+@media (max-width: 768px) {
+  .menu-screen { padding: 10px; }
+  .hud-title { font-size: 2rem; }
+  .btn-jugar { height: 80px; }
+  .btn-jugar span { font-size: 1.5rem; letter-spacing: 4px; }
+  .login-modal-box, .settings-modal-box { width: 95%; padding: 20px; }
+  .setting-item { grid-template-columns: 1fr; gap: 5px; }
+  .setting-item select, input[type=range] { width: 100%; }
+}
+
+/* =========================================
+   FOOTER NAVIGATION BAR
+========================================= */
+.footer-nav-bar {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 15px;
+  z-index: 100;
+  background: rgba(2, 8, 15, 0.9);
+  border: 2px solid rgba(0, 240, 255, 0.5);
+  border-radius: 50px;
+  padding: 12px 20px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+}
+
+.footer-nav-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 2px solid #00f0ff;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #00f0ff;
+  padding: 0;
+  outline: none;
+}
+
+.footer-nav-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  transition: all 0.3s ease;
+}
+
+.footer-nav-btn:hover {
+  background: #00f0ff;
+  color: #040d17;
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.8));
+  box-shadow: inset 0 0 10px rgba(0, 240, 255, 0.3);
+}
+
+.footer-nav-btn:hover svg {
+  stroke-width: 2.5;
+}
+
+.footer-nav-btn:active {
+  transform: scale(0.95);
+}
+

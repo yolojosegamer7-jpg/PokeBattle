@@ -1,0 +1,67 @@
+<div class="card anim-summon"
+     [ngClass]="{
+       'selectable':        isSelectable,
+       'rarity-comun':      card?.rarity === 'Común',
+       'rarity-raro':       card?.rarity === 'Raro',
+       'rarity-epico':      card?.rarity === 'Épico',
+       'rarity-legendario': card?.rarity === 'Legendario'
+     }"
+     [attr.data-card-uuid]="card?.uuid">
+
+  <!-- 1. HEADER: nombre + HP -->
+  <div class="card-header">
+    <span class="card-name">{{ card?.name }}</span>
+    @if (card?.hp) {
+      <span class="card-hp">HP {{ card.hp }}</span>
+    }
+  </div>
+
+  <!-- 2. TIPOS -->
+  @if (card?.types?.length) {
+    <div class="card-types">
+      @for (t of card.types; track t) {
+        <span class="type-badge">{{ t }}</span>
+      }
+    </div>
+  }
+
+  <!-- 3. IMAGEN -->
+  <div class="image-frame">
+    @if (card?.image) {
+      <img [src]="card.image" [alt]="card?.name" class="pokemon-card-img">
+    } @else {
+      <div class="no-image">?</div>
+    }
+  </div>
+
+  <!-- 4. STATS: ATK / DEF -->
+  <div class="stats-box">
+    <div class="stat">
+      <span class="stat-label">ATK</span>
+      <span class="stat-value">{{ card?.attack }}</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-label">DEF</span>
+      <span class="stat-value">{{ card?.defense }}</span>
+    </div>
+  </div>
+
+  <!-- 5. HABILIDAD -->
+  @if (card?.specialAbility) {
+    <div class="ability-row">
+      <span class="ability-label">⚡</span>
+      <span class="ability-text">{{ card.specialAbility }}</span>
+    </div>
+  }
+
+  <!-- 6. RAREZA (banda inferior) -->
+  @if (card?.rarity) {
+    <div class="rarity-band">
+      <span class="rarity-dot"></span>
+      <span class="rarity-text">{{ card.rarity }}</span>
+      <span class="rarity-dot"></span>
+    </div>
+  }
+
+</div>

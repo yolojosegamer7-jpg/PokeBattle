@@ -1,0 +1,156 @@
+<section class="home-screen">
+  <div class="glass-card">
+    <div class="hero-panel">
+      <p class="eyebrow">PokeBattle</p>
+      <h1 class="game-title">BATTLE <span>INIT</span></h1>
+      <p class="hero-copy">
+        Crea tu mazo, personaliza tu colección y entra a una batalla por turnos inspirada en Pokémon y Yu-Gi-Oh!.
+      </p>
+    </div>
+
+    <div class="auth-panel">
+      <p class="auth-label">Nombre del Entrenador</p>
+      <div class="input-shell">
+        <input
+          id="username"
+          type="text"
+          [value]="username"
+          (input)="onUsernameInput($event)"
+          placeholder="Escribe tu nombre"
+        />
+      </div>
+
+      <button type="button" class="confirm-btn" (click)="startGame()" appAudioTrigger>¡AL DUELO!</button>
+      <p class="status-message">{{ message }}</p>
+    </div>
+  </div>
+
+  <div class="home-actions">
+    <button type="button" class="secondary-btn" (click)="toggleLoginModal()" appAudioTrigger>
+      <span class="btn-icon">👤</span>
+      <span class="btn-label">Iniciar Sesión</span>
+    </button>
+    <button type="button" class="rules-btn" (click)="openRules()" appAudioTrigger>
+      <span class="btn-icon">📜</span>
+      <span class="btn-label">Ver reglas</span>
+    </button>
+    <button type="button" class="secondary-btn" (click)="openCredits()" appAudioTrigger>
+      <span class="btn-icon">👥</span>
+      <span class="btn-label">Créditos</span>
+    </button>
+  </div>
+
+  <div class="rules-overlay" *ngIf="showRules" (click)="closeRules()">
+    <div class="rules-modal" (click)="$event.stopPropagation()">
+      <div class="rules-header">
+        <p class="eyebrow">REGLAS DEL JUEGO</p>
+        <h2>CONOCE EL TABLERO</h2>
+      </div>
+      <div class="rules-body">
+        <section>
+          <h3>Objetivo del juego</h3>
+          <p>Reduce los puntos de vida del rival o vence a sus Pokémon en el tablero usando tu mazo de cartas personalizado.</p>
+        </section>
+        <section>
+          <h3>Sistema de turnos</h3>
+          <p>Cada jugador alternará turnos para robar cartas, gestionar la mano, colocar cartas en el campo y declarar ataques.</p>
+        </section>
+        <section>
+          <h3>Gestión del mazo</h3>
+          <p>La construcción estratégica del mazo y de la mano se apoya en cartas de Pokémon obtenidas desde la API, con una gestión inteligente de recursos.</p>
+        </section>
+        <section>
+          <h3>Persistencia</h3>
+          <p>Los resultados de las batallas, el usuario y el progreso del mazo se sincronizan en línea con Supabase y también se guardan localmente con SQLite.</p>
+        </section>
+      </div>
+      <button type="button" class="close-rules-btn" (click)="closeRules()" appAudioTrigger>ENTENDIDO</button>
+    </div>
+  </div>
+
+  <div class="rules-overlay" *ngIf="showSettings" (click)="closeSettings()">
+    <div class="rules-modal settings-modal" (click)="$event.stopPropagation()">
+      <div class="rules-header">
+        <p class="eyebrow">AJUSTES</p>
+        <h2>CONTROL DE AUDIO</h2>
+      </div>
+      <div class="settings-body">
+        <label class="slider-row">
+          <span>Música</span>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            [value]="musicVolume"
+            (input)="updateMusicVolume($event)"
+          />
+          <strong>{{ musicVolume }}%</strong>
+        </label>
+        <label class="slider-row">
+          <span>Efectos de sonido</span>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            [value]="sfxVolume"
+            (input)="updateSfxVolume($event)"
+          />
+          <strong>{{ sfxVolume }}%</strong>
+        </label>
+      </div>
+      <button type="button" class="close-rules-btn" (click)="closeSettings()" appAudioTrigger>CERRAR</button>
+    </div>
+  </div>
+
+  <div class="rules-overlay" *ngIf="showCredits" (click)="closeCredits()">
+    <div class="rules-modal credits-modal" (click)="$event.stopPropagation()">
+      <div class="rules-header">
+        <p class="eyebrow">CRÉDITOS</p>
+        <h2>FICHA DE DESARROLLADOR</h2>
+      </div>
+      <div class="credits-body">
+        <div class="credits-avatar-card">
+          <div class="avatar-core">
+            <span class="avatar-glow"></span>
+            <span class="avatar-icon">🎮</span>
+            <p>Player One</p>
+          </div>
+          <div class="avatar-caption">Desarrollo del proyecto, batalla Pokémon Yu-Gi-Oh!</div>
+        </div>
+        <div class="credits-data-card">
+          <div class="field-row">
+            <span class="field-label">Proyecto</span>
+            <p class="field-value">Desarrollo del proyecto, batalla Pokémon Yu-Gi-Oh!</p>
+          </div>
+          <div class="field-row">
+            <span class="field-label">Estudiante</span>
+            <p class="field-value">José Antonio Yañez Peña</p>
+          </div>
+          <div class="field-row">
+            <span class="field-label">Carrera</span>
+            <p class="field-value">Ingeniería Informática</p>
+          </div>
+          <div class="field-row">
+            <span class="field-label">Institución</span>
+            <p class="field-value">Tecnológico de Estudios Superiores de Ecatepec</p>
+          </div>
+          <div class="field-row">
+            <span class="field-label">Materia</span>
+            <p class="field-value">Desarrollo de Aplicaciones Web</p>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="close-rules-btn" (click)="closeCredits()" appAudioTrigger>CERRAR</button>
+    </div>
+  </div>
+
+  <div class="login-overlay" *ngIf="showLoginModal">
+    <div class="neon-login-modal">
+      <h2>ACCESO DE ENTRENADOR</h2>
+      <input type="email" class="neon-input" placeholder="Correo electrónico (Gmail)">
+      <input type="password" class="neon-input" placeholder="Contraseña">
+      <button class="neon-modal-btn">CONFIRMAR</button>
+      <button class="neon-modal-btn" (click)="toggleLoginModal()" appAudioTrigger>CERRAR</button>
+    </div>
+  </div>
+</section>

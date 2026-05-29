@@ -1,0 +1,38 @@
+<div class="login-container">
+  <div class="login-box glass-panel">
+    <h1 class="title">{{ isRegisterMode ? 'CREAR CUENTA' : 'INICIAR SESIÓN' }}</h1>
+    <p class="subtitle">Conéctate a la red de Duelistas</p>
+
+    <form (ngSubmit)="onSubmit()" #authForm="ngForm" class="auth-form">
+
+      <div class="input-group" *ngIf="isRegisterMode">
+        <label>Nombre de Usuario</label>
+        <input type="text" name="username" [(ngModel)]="username" placeholder="Ej. YolitoGamer69" required>
+      </div>
+
+      <div class="input-group">
+        <label>Correo Electrónico</label>
+        <input type="email" name="email" [(ngModel)]="email" placeholder="tu@correo.com" required>
+      </div>
+
+      <div class="input-group">
+        <label>Contraseña</label>
+        <input type="password" name="password" [(ngModel)]="password" placeholder="********" required>
+      </div>
+
+      <p class="error-msg" *ngIf="errorMessage">{{ errorMessage }}</p>
+      <p class="success-msg" *ngIf="successMessage">{{ successMessage }}</p>
+
+      <button type="submit" class="action-btn">
+        {{ isRegisterMode ? 'REGISTRARSE' : 'ENTRAR AL JUEGO' }}
+      </button>
+    </form>
+
+    <div class="toggle-mode">
+      <p>{{ isRegisterMode ? '¿Ya tienes cuenta?' : '¿Eres un duelista nuevo?' }}</p>
+      <button type="button" class="link-btn" (click)="toggleMode()">
+        {{ isRegisterMode ? 'Inicia sesión aquí' : 'Regístrate aquí' }}
+      </button>
+    </div>
+  </div>
+</div>

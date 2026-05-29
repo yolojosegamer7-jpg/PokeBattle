@@ -1,0 +1,117 @@
+<div class="puntajes-page">
+  <div class="cyber-bg"></div>
+
+  <!-- NAV -->
+  <nav class="puntajes-nav">
+    <button class="nav-btn" routerLink="/menu" title="Volver al Menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <h1 class="nav-title">PUNTAJES</h1>
+    <button class="nav-btn nav-btn--reload" (click)="cargarDatos()" title="Recargar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+        <polyline points="23 4 23 10 17 10"></polyline>
+        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+      </svg>
+    </button>
+  </nav>
+
+  <main class="puntajes-main">
+
+    <!-- ══ RESUMEN — siempre visible ══ -->
+    <section class="summary-section">
+      <h2 class="section-title">RESUMEN DE CARRERA</h2>
+      <div class="summary-grid">
+
+        <div class="stat-card stat-card--cyan">
+          <span class="stat-card__value">{{ totalPartidas }}</span>
+          <span class="stat-card__label">Total Partidas</span>
+        </div>
+
+        <div class="stat-card stat-card--blue">
+          <span class="stat-card__value">{{ partidasCpu }}</span>
+          <span class="stat-card__label">vs CPU</span>
+        </div>
+
+        <div class="stat-card stat-card--magenta">
+          <span class="stat-card__value">{{ partidasOnline }}</span>
+          <span class="stat-card__label">Online</span>
+        </div>
+
+        <div class="stat-card stat-card--green">
+          <span class="stat-card__value">{{ pctVictorias }}%</span>
+          <span class="stat-card__label">% Victorias</span>
+          <div class="stat-card__bar">
+            <div class="stat-card__fill stat-card__fill--green"
+                 [style.width.%]="pctVictorias"></div>
+          </div>
+        </div>
+
+        <div class="stat-card stat-card--red">
+          <span class="stat-card__value">{{ pctDerrotas }}%</span>
+          <span class="stat-card__label">% Derrotas</span>
+          <div class="stat-card__bar">
+            <div class="stat-card__fill stat-card__fill--red"
+                 [style.width.%]="pctDerrotas"></div>
+          </div>
+        </div>
+
+        <div class="stat-card stat-card--gold">
+          <span class="stat-card__value">{{ cartasTotales }}</span>
+          <span class="stat-card__label">Cartas Colocadas</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══ HISTORIAL — siempre visible ══ -->
+    <section class="history-section">
+      <h2 class="section-title">HISTORIAL DE PARTIDAS</h2>
+
+      @if (historial.length === 0) {
+        <div class="empty-history">
+          <span>Aún no hay partidas registradas.</span>
+        </div>
+      } @else {
+        <div class="table-wrapper">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Tipo</th>
+                <th>Resultado</th>
+                <th>Daño Causado</th>
+                <th>Daño Recibido</th>
+                <th>Cartas Colocadas</th>
+                <th>Cartas Perdidas</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (p of historial; track p.id ?? p.fecha_partida) {
+                <tr [class.row--win]="esVictoria(p)" [class.row--loss]="!esVictoria(p)">
+                  <td class="td-fecha">{{ formatFecha(p.fecha_partida) }}</td>
+                  <td class="td-tipo">{{ tipoPartida(p) }}</td>
+                  <td class="td-resultado">
+                    <span class="badge"
+                          [class.badge--win]="esVictoria(p)"
+                          [class.badge--loss]="!esVictoria(p)">
+                      {{ esVictoria(p) ? 'VICTORIA' : 'DERROTA' }}
+                    </span>
+                  </td>
+                  <td class="td-num td-atk">{{ p.dano_causado }}</td>
+                  <td class="td-num td-def">{{ p.dano_recibido }}</td>
+                  <td class="td-num">{{ p.cartas_colocadas }}</td>
+                  <td class="td-num td-lost">{{ p.cartas_perdidas }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+
+  </main>
+</div>

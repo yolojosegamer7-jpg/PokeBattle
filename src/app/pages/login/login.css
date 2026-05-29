@@ -1,0 +1,97 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: radial-gradient(circle at center, #0a0f1e 0%, #000000 100%);
+  color: #fff;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.login-box {
+  background: rgba(10, 15, 30, 0.85);
+  border: 2px solid #00f0ff;
+  border-radius: 15px;
+  padding: 40px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+  text-align: center;
+}
+
+.title {
+  font-family: 'Orbitron', sans-serif;
+  color: #00f0ff;
+  text-shadow: 0 0 10px #00f0ff;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #aaa;
+  margin-bottom: 25px;
+  font-style: italic;
+}
+
+.input-group {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 5px;
+  color: #00ff66;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid #00f0ff;
+  color: #fff;
+  border-radius: 5px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.input-group input:focus {
+  box-shadow: 0 0 10px #00f0ff;
+}
+
+.action-btn {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  color: #00f0ff;
+  border: 2px solid #00f0ff;
+  border-radius: 5px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 15px;
+  transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+  background: #00f0ff;
+  color: #000;
+  box-shadow: 0 0 15px #00f0ff;
+}
+
+.toggle-mode {
+  margin-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 15px;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: #00ff66;
+  text-decoration: underline;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.error-msg { color: #ff0055; font-weight: bold; margin-top: 10px; }
+.success-msg { color: #00ff66; font-weight: bold; margin-top: 10px; }

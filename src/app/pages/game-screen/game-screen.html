@@ -1,0 +1,247 @@
+@if (modoJuego === 'online' && mostrarLobby) {
+  <div class="online-lobby-overlay">
+    <div class="online-lobby-panel glass-panel">
+      <p class="eyebrow">MULTIJUGADOR</p>
+      <h2 class="online-lobby-title">Lobby Online</h2>
+      <p class="online-lobby-hint">Crea una sala nueva o únete con el ID que te compartieron.</p>
+
+      <div class="online-lobby-actions">
+        <button type="button" class="lobby-btn lobby-btn--create" (click)="crearPartida()">
+          Crear Sala
+        </button>
+
+        <div class="lobby-join-row">
+          <input
+            type="text"
+            class="lobby-input"
+            [(ngModel)]="idPartidaInput"
+            placeholder="ID de Partida"
+            maxlength="12"
+            (keyup.enter)="unirsePartida()"
+          />
+          <button type="button" class="lobby-btn lobby-btn--join" (click)="unirsePartida()">
+            Unirse
+          </button>
+        </div>
+
+        <button type="button" class="lobby-btn lobby-btn--cancel" (click)="cancelarLobbyYVolverMenu()">
+          Volver al Menú
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<div class="game-container" [class.game-container--lobby]="modoJuego === 'online' && mostrarLobby">
+  <div class="left-controls-column">
+    <div class="center-action-log glass-panel" style="text-align: center; padding: 4px 0; z-index: 10;">
+      @if (modoJuego === 'online' && partidaId) {
+        <p class="partida-id-display">ID de Partida: {{ partidaId }}</p>
+      }
+      <p style="margin: 0; color: #fff; font-style: italic; font-weight: bold;">{{ message || 'Tu turno. Invoca una carta o ataca directamente.' }}</p>
+    </div>
+    <div class="ai-stats-section timer-section">
+      <div class="timer-container header-timer cyber-timer-panel">
+        <div class="timer-neon active-countdown-timer">00:{{ turnTimer < 10 ? '0' + turnTimer : turnTimer }}</div>
+        <div class="cyber-wires"></div>
+      </div>
+    </div>
+
+    <aside class="game-controls glass-panel">
+      <div class="controls-header">
+        <p class="eyebrow">Acciones</p>
+        <h3>Tu duelo</h3>
+      </div>
+
+      <div class="game-actions">
+        <button type="button" (click)="attackFace()" [disabled]="turn !== 'player' || !selectedAttacker">Atacar directo</button>
+        <button type="button" (click)="attackCard()" [disabled]="turn !== 'player' || !selectedAttacker || !selectedTarget">Atacar carta</button>
+        <button type="button" (click)="togglePosicion()" [disabled]="turn !== 'player' || !selectedAttacker">Modo Defensa / Ataque</button>
+        <button type="button" (click)="finishTurn(false)" [disabled]="turn !== 'player'">Finalizar Turno</button>
+        <button type="button" class="action-btn" (click)="togglePausa()">PAUSA ⏸️</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="cpu-deck-absolute">
+    <div class="deck-container cpu-deck" [class.draw-card-anim]="isCpuDrawing">
+      <div class="card-back deck-stack"></div>
+    </div>
+  </div>
+
+  <div class="player-profile-absolute">
+    <div class="ai-profile-section">
+      <div class="user-profile ai-profile">
+        <span class="avatar" style="filter: hue-rotate(180deg);">👤</span>
+        <div class="ai-details">
+          <div class="ai-name-lp">
+            <h2>{{ nombreJugador }}</h2>
+            <div class="lp-counter">LP {{ playerLifePoints }}</div>
+          </div>
+          <div class="turn-hex-panel" [ngClass]="{'cpu-turn': turn === 'cpu', 'player-turn': turn === 'player'}"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="player-info opponent-info">
+    <div class="ai-profile-section">
+      <div class="user-profile ai-profile">
+        <span class="avatar">{{ modoJuego === 'online' ? '👤' : '🤖' }}</span>
+        <div class="ai-details">
+          <div class="ai-name-lp">
+            <h2>{{ nombreOponente }}</h2>
+            <div class="lp-counter">LP {{ cpuLifePoints }}</div>
+          </div>
+          <div class="turn-hex-panel" [ngClass]="{'cpu-turn': turn === 'cpu', 'player-turn': turn === 'player'}"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ai-hand-container">
+      <div class="cpu-hand">
+        <div class="cpu-hand-card" *ngFor="let card of cpuHand; trackBy: trackByCard">
+          <div class="card-back-wrapper">
+            <div class="card-back-red"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-main">
+    <div class="game-layout">
+      <div class="battle-column">
+        <div class="playmat-container">
+
+          <div class="slot-container" *ngFor="let card of cpuField; trackBy: trackByCard">
+            <div class="card-slot slot opponent-slot" [class.defense-mode]="card.enDefensa" [attr.data-card-uuid]="card.uuid">
+              <div class="hand-card-wrapper"
+                   (click)="selectTarget(card)"
+                   [class.selected]="selectedTarget?.uuid === card.uuid"
+                   [class.holographic-summon]="summonedCards.has(card.uuid)"
+                   [class.is-attacking-dash]="card.uuid === atacanteActivo?.uuid"
+                   [class.take-damage]="card.uuid === objetivoActivo?.uuid">
+                <app-pokemon-card [card]="card"></app-pokemon-card>
+              </div>
+            </div>
+          </div>
+          <div class="slot-container" *ngFor="let slot of [].constructor(7 - cpuField.length)">
+            <div class="card-slot slot opponent-slot"></div>
+          </div>
+
+          <div class="slot-container" *ngFor="let card of playerField; trackBy: trackByCard">
+            <div class="card-slot slot player-slot" [class.defense-mode]="card.enDefensa" [attr.data-card-uuid]="card.uuid">
+              <div class="hand-card-wrapper"
+                   (click)="selectAttacker(card)"
+                   [class.selected]="selectedAttacker?.uuid === card.uuid"
+                   [class.holographic-summon]="summonedCards.has(card.uuid)"
+                   [class.is-attacking-dash]="card.uuid === atacanteActivo?.uuid"
+                   [class.take-damage]="card.uuid === objetivoActivo?.uuid">
+                <app-pokemon-card [card]="card"></app-pokemon-card>
+              </div>
+            </div>
+          </div>
+          <div class="slot-container" *ngFor="let slot of [].constructor(7 - playerField.length)">
+            <div class="card-slot slot player-slot" (dragover)="onDragOver($event)" (drop)="onDrop($event)"></div>
+          </div>
+
+        </div>
+
+        <div class="player-hand-section">
+          <div class="player-hand">
+            <div class="hand-card-wrapper" *ngFor="let card of playerHand; trackBy: trackByCard" (click)="turn === 'player' ? invokeCard(card) : null" draggable="true" (dragstart)="onDragStart($event, card)">
+              <app-pokemon-card [card]="card" [isSelectable]="true"></app-pokemon-card>
+            </div>
+          </div>
+
+          <div class="deck-container deck-interactive" (click)="turn === 'player' ? robarCartaJugador() : null" [class.disabled]="turn !== 'player' || playerHand.length >= 60 || playerDeck.length === 0">
+            <div class="card-back deck-stack"></div>
+            <span class="deck-count">{{ playerDeck.length }} restantes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pause-overlay" *ngIf="showSettingsModal && !showAudioSettings" (click)="toggleSettings()">
+    <div class="pause-modal glass-panel" (click)="$event.stopPropagation()">
+      <div class="controls-header">
+        <p class="eyebrow">MENÚ</p>
+        <h2>AJUSTES</h2>
+      </div>
+      <div class="game-actions">
+        <div class="slider-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; color: #fff;">
+          <span style="font-weight: bold; text-transform: uppercase;">Dificultad IA:</span>
+          <select [ngModel]="currentDifficulty" (ngModelChange)="setDifficulty($event)" style="background: rgba(0,0,0,0.5); border: 1px solid #00f0ff; color: #00f0ff; padding: 5px; border-radius: 4px; outline: none; cursor: pointer; text-align: center; font-weight: bold;">
+            <option value="Fácil">Fácil</option>
+            <option value="Medio">Medio</option>
+            <option value="Difícil">Difícil</option>
+            <option value="Experto">Experto</option>
+          </select>
+        </div>
+        <button type="button" (click)="openAudioSettings()">AUDIO</button>
+        <button type="button" (click)="startNewMatch(); toggleSettings()">REINICIAR PARTIDA</button>
+        <a routerLink="/menu" class="secondary-btn">VOLVER AL MENÚ</a>
+      </div>
+      <button type="button" class="close-modal-btn" (click)="toggleSettings()">CERRAR</button>
+    </div>
+  </div>
+
+  <div class="pause-overlay" *ngIf="showSettingsModal && showAudioSettings" (click)="closeAudioSettings()">
+    <div class="pause-modal settings-modal glass-panel" (click)="$event.stopPropagation()">
+      <div class="controls-header">
+        <p class="eyebrow">AJUSTES</p>
+        <h2>CONTROL DE AUDIO</h2>
+      </div>
+      <div class="settings-body">
+        <label class="slider-row">
+          <span>Música</span>
+          <input type="range" min="0" max="100" [value]="musicVolume" (input)="updateMusicVolume($event)">
+          <strong>{{ musicVolume }}%</strong>
+        </label>
+        <label class="slider-row">
+          <span>Efectos de sonido</span>
+          <input type="range" min="0" max="100" [value]="sfxVolume" (input)="updateSfxVolume($event)">
+          <strong>{{ sfxVolume }}%</strong>
+        </label>
+      </div>
+      <button type="button" class="close-modal-btn" (click)="closeAudioSettings()">VOLVER</button>
+    </div>
+  </div>
+  <!-- ── GIANT TURN BANNER ── -->
+  @if (showTurnBanner) {
+    <div class="turn-banner" [class.turn-banner--cpu]="turn === 'cpu'" [class.turn-banner--player]="turn === 'player'">
+      <div class="turn-banner-inner">
+        <span class="turn-banner-label">{{ turn === 'cpu' ? 'TURNO DEL' : 'TURNO DE' }}</span>
+        <span class="turn-banner-name">{{ turn === 'cpu' ? nombreOponente : nombreJugador }}</span>
+      </div>
+    </div>
+  }
+
+  <div class="pause-overlay" *ngIf="showGameOverModal">    <div class="pause-modal glass-panel">
+      <div class="controls-header">
+        <p class="eyebrow">PARTIDA FINALIZADA</p>
+        <h2 [style.color]="winnerName === 'CPU' ? '#ff0055' : '#00ff66'">
+          {{ winnerName === 'CPU' ? 'DERROTA' : '¡VICTORIA!' }}
+        </h2>
+      </div>
+
+      <div class="settings-body" style="text-align: center; margin-bottom: 20px;">
+        <p style="font-size: 1.2rem; color: #fff;">
+          Ganador: <strong [style.color]="winnerName === 'CPU' ? '#ff0055' : '#00f0ff'">{{ winnerName }}</strong>
+        </p>
+      </div>
+
+      <div class="game-actions">
+        <button type="button" 
+          [disabled]="modoJuego === 'online' && activeUsers < 2"
+          [style.opacity]="modoJuego === 'online' && activeUsers < 2 ? '0.5' : '1'"
+          (click)="startNewMatch()" style="border-color: #00ff66; box-shadow: 0 0 10px #00ff66;">
+          {{ modoJuego === 'online' && activeUsers < 2 ? 'ESPERANDO RIVAL...' : 'NUEVA BATALLA ⚔️' }}
+        </button>
+        <a routerLink="/menu" class="secondary-btn">VOLVER AL MENÚ 🏠</a>
+      </div>
+    </div>
+  </div>
+</div>
